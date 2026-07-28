@@ -108,7 +108,7 @@ jobs:
         uses: browser-actions/setup-firefox@latest
         with:
           firefox-version: ${{ matrix.combo.firefox }}
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: ${{ fromJSON(matrix.combo.fetchdepth || '1') }}
       - if: ${{ matrix.combo.os != 'ryzen' }}
@@ -118,7 +118,7 @@ jobs:
           bundler-cache: false
       - run: ruby bin/git-submodule-fast-install
       - run: bundle lock
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         env:
           KEY_PREFIX: ${{ runner.os }}-${{ matrix.combo.ruby || env.DEFAULT_RUBY }}
         with:
@@ -128,7 +128,7 @@ jobs:
             ${{ env.KEY_PREFIX }}-gem-${{ github.ref }}
             ${{ env.KEY_PREFIX }}-gem-master
             ${{ env.KEY_PREFIX }}-gem-
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ./node_modules
           key: ${{ runner.os }}-npm-${{ github.ref }}-${{ hashFiles('**/yarn.lock') }}
